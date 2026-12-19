@@ -1,0 +1,38 @@
+# top-langs v0.1 — profil README'deki "Most Used Languages" kartını her gün GitHub verisinden yeniden çizer.
+# Dış servis yok (github-readme-stats.vercel.app sık sık cevap vermiyor). Gizli repolar dahil, fork'lar hariç.
+# Gerekli secret (Faruk girer): LANGS_TOKEN = fine-grained PAT, Repository access: All repositories, Permissions: Metadata read-only.
+name: top-langs
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: top-langs
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dilleri say, top-langs.svg çiz
+        env:
+          GH_TOKEN: ${{ secrets.LANGS_TOKEN }}
+        run: node scripts/top-langs.mjs
+      - name: Değiştiyse kaydet
+        run: |
+          if git diff --quiet -- top-langs.svg && git ls-files --error-unmatch top-langs.svg >/dev/null 2>&1; then echo "değişiklik yok"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add top-langs.svg
+          git commit -m "top-langs: güncelle"
+          git push

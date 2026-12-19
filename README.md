@@ -9,5 +9,5 @@
 </p>
 <p align="center"> <img src="https://komarev.com/ghpvc/?username=dlbsfrk&label=Profile%20views&color=0e75b6&style=flat" alt="farukdelibas" /> </p>
 
-<p align="center" ><img src="https://github-readme-stats.vercel.app/api/top-langs?username=farukdelibas&show_icons=true&locale=en&layout=compact" alt="farukdelibas" /></p>
+<p align="center" ><img src="./top-langs.svg" alt="farukdelibas" /></p>
 
